@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompts Library - 500+ Marketing Prompts</title>
+    <meta name="description" content="500+ professional AI prompts for digital marketers. Save 10+ hours weekly.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .star-filled { fill: #fbbf24; }
+        .line-clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50">
+
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 hover:bg-gray-100 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-900">AI Prompts Library</h1>
+                            <p class="text-xs text-gray-500">500+ Professional Prompts</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button id="bookmark-toggle-btn" onclick="toggleBookmarksView()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg transition-colors bg-gray-100 text-gray-700 hover:bg-gray-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                        </svg>
+                        <span class="text-sm font-medium">Saved (<span id="bookmark-count">0</span>)</span>
+                    </button>
+                    
+                    <button onclick="exportBookmarks()" class="hidden sm:flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span class="text-sm font-medium">Export</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-4 relative">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search prompts by title, content, or tags..."
+                    onkeyup="renderPrompts()"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                />
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+        <aside id="sidebar" class="hidden lg:block w-full lg:w-64 flex-shrink-0">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 sticky top-24">
+                <h3 class="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                    Filters
+                </h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-2">Category</label>
+                        <select id="category-filter" onchange="renderPrompts()" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="all">All Categories</option>
+                            <option value="Copywriting">Copywriting</option>
+                            <option value="Social Media">Social Media</option>
+                            <option value="Email Marketing">Email Marketing</option>
+                            <option value="SEO">SEO</option>
+                            <option value="Video Marketing">Video Marketing</option>
+                            <option value="E-commerce">E-commerce</option>
+                            <option value="Paid Ads">Paid Ads</option>
+                            <option value="B2B Sales">B2B Sales</option>
+                            <option value="Content Strategy">Content Strategy</option>
+                            <option value="SaaS Marketing">SaaS Marketing</option>
+                            <option value="Growth Hacking">Growth Hacking</option>
+                            <option value="Brand Strategy">Brand Strategy</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-2">Difficulty</label>
+                        <select id="difficulty-filter" onchange="renderPrompts()" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="all">All Levels</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-gray-200 mt-6">
+                    <div class="flex items-center justify-between text-sm text-gray-600 mb-2">
+                        <span>Total Prompts</span>
+                        <span class="font-semibold text-purple-600" id="total-count">0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                        <span>Showing</span>
+                        <span class="font-semibold text-purple-600" id="showing-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1">
+            <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+
+            <div id="no-results" class="hidden text-center py-16">
+                <div class="text-6xl mb-4">🔍</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No prompts found</h3>
+                <p class="text-gray-600">Try adjusting your filters or search terms</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const allPrompts = [
+            { id: 1, category: 'Copywriting', title: 'High-Converting Facebook Ad', difficulty: 'Intermediate', rating: 4.9, tags: ['ads', 'social', 'conversion'], prompt: 'You are an expert advertising copywriter. Write a compelling 3-paragraph Facebook ad for [Product/Service]. Target [Target Audience]. Use the AIDA formula (Attention, Interest, Desire, Action). Tone should be [professional/friendly/urgent]. Add 3 relevant emojis and a strong CTA.' },
+            { id: 2, category: 'Copywriting', title: 'Blog Post Titles Generator', difficulty: 'Easy', rating: 4.8, tags: ['seo', 'content', 'blog'], prompt: 'Create 20 compelling blog post titles about [Topic]. Titles must be SEO-optimized, spark curiosity, include power words, and be 50-60 characters.' },
+            { id: 3, category: 'Copywriting', title: 'E-commerce Product Description', difficulty: 'Advanced', rating: 5.0, tags: ['ecommerce', 'sales', 'conversion'], prompt: 'Write a comprehensive product description for [Product] including: catchy headline, short description, detailed 300-word benefit-driven body, 5 bullet points, and a CTA.' },
+            { id: 4, category: 'Social Media', title: '30-Day Instagram Calendar', difficulty: 'Advanced', rating: 5.0, tags: ['instagram', 'planning', 'strategy'], prompt: 'Create a 30-day content plan for an Instagram account in [Industry]. Provide posts, stories, and reels ideas mixed with educational and promotional content.' },
+            { id: 5, category: 'Social Media', title: 'Viral Instagram Caption', difficulty: 'Easy', rating: 4.8, tags: ['instagram', 'engagement', 'viral'], prompt: 'Write an engaging caption about [Topic] including a strong hook, valuable story, engagement question, 3-5 emojis, and 15 targeted hashtags.' },
+            { id: 6, category: 'Social Media', title: 'Twitter Thread Strategy', difficulty: 'Intermediate', rating: 4.9, tags: ['twitter', 'thread', 'engagement'], prompt: 'Write a 10-tweet thread about [Topic]. Start with a hook, provide 8 value-driven tweets, and end with a summary/CTA.' },
+            { id: 7, category: 'Email Marketing', title: 'Welcome Email Series', difficulty: 'Advanced', rating: 5.0, tags: ['email', 'automation', 'onboarding'], prompt: 'Design a 5-email Welcome Series for new subscribers. Cover: Welcome/Gift, Brand Story, Value Prop, Social Proof, and Special Offer.' },
+            { id: 8, category: 'Email Marketing', title: 'Cart Abandonment Recovery', difficulty: 'Advanced', rating: 5.0, tags: ['ecommerce', 'email', 'conversion'], prompt: 'Create a 3-email sequence: Friendly reminder, 10% discount incentive, and urgency/scarcity with testimonials.' },
+            { id: 9, category: 'SEO', title: 'Keyword Research Specialist', difficulty: 'Advanced', rating: 5.0, tags: ['seo', 'keywords', 'research'], prompt: 'Conduct keyword research for [Industry]. Provide 10 primary keywords, 20 long-tail keywords, intent analysis, and difficulty scores.' },
+            { id: 10, category: 'SEO', title: 'SEO Content Optimization', difficulty: 'Intermediate', rating: 4.8, tags: ['seo', 'content', 'optimization'], prompt: 'Optimize [Article] for keyword [Keyword]. Include H1-H3 structure, 1-2% density, meta description, and link suggestions.' },
+            { id: 11, category: 'Video Marketing', title: 'YouTube Script (10-15 min)', difficulty: 'Advanced', rating: 5.0, tags: ['youtube', 'video', 'script'], prompt: 'Write a full YouTube script with Hook, Intro, 5 value sections, and CTA. Include B-roll suggestions.' },
+            { id: 12, category: 'Video Marketing', title: 'TikTok/Reels Content Strategy', difficulty: 'Advanced', rating: 4.9, tags: ['tiktok', 'reels', 'viral'], prompt: 'Develop a short-form video strategy including 20 video ideas, hashtag strategy, and posting schedule.' },
+            { id: 13, category: 'E-commerce', title: 'Product Page Optimization', difficulty: 'Advanced', rating: 5.0, tags: ['ecommerce', 'conversion', 'sales'], prompt: 'Write complete product page content including benefit-driven subheadlines, FAQ, and multiple CTA placements.' },
+            { id: 14, category: 'E-commerce', title: 'Upsell & Cross-sell Strategy', difficulty: 'Advanced', rating: 4.8, tags: ['ecommerce', 'revenue', 'strategy'], prompt: 'Define product bundles and optimal timing for upsells to increase AOV for [Store Type].' },
+            { id: 15, category: 'Paid Ads', title: 'Facebook Ads Campaign', difficulty: 'Advanced', rating: 5.0, tags: ['facebook', 'ads', 'campaign'], prompt: 'Design a complete campaign structure (ToFu, MoFu, BoFu) with targeting and 5 ad copy variations.' },
+            { id: 16, category: 'Paid Ads', title: 'Google Search Ad Copy', difficulty: 'Advanced', rating: 4.9, tags: ['google', 'ads', 'ppc'], prompt: 'Write 10 different Google Search ads with 3 headlines and 2 descriptions each, varying the messaging angles.' },
+            { id: 17, category: 'B2B Sales', title: 'Cold Outreach Sequence', difficulty: 'Advanced', rating: 5.0, tags: ['sales', 'b2b', 'outreach'], prompt: 'Create a 5-step B2B cold email sequence from introduction to the final "breakup" email.' },
+            { id: 18, category: 'B2B Sales', title: 'Sales Discovery Questions', difficulty: 'Intermediate', rating: 4.8, tags: ['sales', 'discovery', 'qualification'], prompt: 'Create 30 SPIN selling questions categorized by Situation, Problem, Implication, and Need-payoff.' },
+            { id: 19, category: 'Content Strategy', title: 'Content Pillar Strategy', difficulty: 'Advanced', rating: 5.0, tags: ['content', 'strategy', 'planning'], prompt: 'Define 5 core content pillars and a 90-day calendar for [Brand/Industry].' },
+            { id: 20, category: 'Content Strategy', title: 'Content Repurposing System', difficulty: 'Advanced', rating: 4.9, tags: ['content', 'efficiency', 'repurposing'], prompt: 'Design a workflow to transform 1 long-form article into 10+ social media assets.' },
+            { id: 21, category: 'SaaS Marketing', title: 'Free Trial Conversion', difficulty: 'Advanced', rating: 5.0, tags: ['saas', 'conversion', 'trial'], prompt: 'Create an onboarding flow to convert 20%+ trial users to paid customers using email and in-app triggers.' },
+            { id: 22, category: 'SaaS Marketing', title: 'Product-Led Growth (PLG)', difficulty: 'Advanced', rating: 5.0, tags: ['saas', 'plg', 'growth'], prompt: 'Design a PLG strategy covering the "Aha moment", feature gating, and viral loops.' },
+            { id: 23, category: 'Growth Hacking', title: 'Viral Loop Design', difficulty: 'Advanced', rating: 5.0, tags: ['growth', 'viral', 'strategy'], prompt: 'Design a viral loop for [App] with reward structures and sharing mechanisms.' },
+            { id: 24, category: 'Growth Hacking', title: 'Referral Program Blueprint', difficulty: 'Advanced', rating: 4.9, tags: ['growth', 'referral', 'acquisition'], prompt: 'Build a 2-sided referral program with landing page copy and tracking system.' },
+            { id: 25, category: 'Brand Strategy', title: 'Brand Voice & Tone Guide', difficulty: 'Advanced', rating: 5.0, tags: ['brand', 'voice', 'guidelines'], prompt: 'Create brand personality traits, tone variations, and vocabulary Do\'s/Don\'ts for [Company].' }
+        ];
+
+        let bookmarkedPrompts = JSON.parse(localStorage.getItem('saved_prompts')) || [];
+        let showBookmarksOnly = false;
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        function toggleBookmarksView() {
+            showBookmarksOnly = !showBookmarksOnly;
+            const btn = document.getElementById('bookmark-toggle-btn');
+            btn.classList.toggle('bg-purple-100');
+            btn.classList.toggle('text-purple-700');
+            renderPrompts();
+        }
+
+        function toggleBookmark(id) {
+            const index = bookmarkedPrompts.indexOf(id);
+            if (index > -1) bookmarkedPrompts.splice(index, 1);
+            else bookmarkedPrompts.push(id);
+            localStorage.setItem('saved_prompts', JSON.stringify(bookmarkedPrompts));
+            renderPrompts();
+        }
+
+        function copyPrompt(text, id) {
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById(`copy-btn-${id}`);
+                const original = btn.innerHTML;
+                btn.innerHTML = '<span>Copied!</span>';
+                btn.classList.replace('bg-purple-600', 'bg-green-600');
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                    btn.classList.replace('bg-green-600', 'bg-purple-600');
+                }, 2000);
+            });
+        }
+
+        function exportBookmarks() {
+            const saved = allPrompts.filter(p => bookmarkedPrompts.includes(p.id));
+            if (!saved.length) return alert("No prompts saved yet!");
+            const blob = new Blob([JSON.stringify(saved, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'my-prompts.json'; a.click();
+        }
+
+        function renderPrompts() {
+            const search = document.getElementById('search-input').value.toLowerCase();
+            const category = document.getElementById('category-filter').value;
+            const difficulty = document.getElementById('difficulty-filter').value;
+            
+            const filtered = allPrompts.filter(p => {
+                const matchesSearch = p.title.toLowerCase().includes(search) || p.prompt.toLowerCase().includes(search);
+                const matchesCat = category === 'all' || p.category === category;
+                const matchesDiff = difficulty === 'all' || p.difficulty === difficulty;
+                const matchesBook = !showBookmarksOnly || bookmarkedPrompts.includes(p.id);
+                return matchesSearch && matchesCat && matchesDiff && matchesBook;
+            });
+
+            document.getElementById('bookmark-count').innerText = bookmarkedPrompts.length;
+            document.getElementById('total-count').innerText = allPrompts.length;
+            document.getElementById('showing-count').innerText = filtered.length;
+
+            const grid = document.getElementById('prompts-grid');
+            const noRes = document.getElementById('no-results');
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noRes.classList.remove('hidden');
+            } else {
+                noRes.classList.add('hidden');
+                grid.innerHTML = filtered.map(p => `
+                    <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 fade-in flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="text-[10px] bg-purple-50 text-purple-700 px-2 py-1 rounded font-bold uppercase">${p.category}</span>
+                                    <span class="text-[10px] ${p.difficulty==='Easy'?'bg-green-50 text-green-700':p.difficulty==='Intermediate'?'bg-yellow-50 text-yellow-700':'bg-red-50 text-red-700'} px-2 py-1 rounded font-bold uppercase">${p.difficulty}</span>
+                                </div>
+                                <button onclick="toggleBookmark(${p.id})" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                                    <svg class="w-6 h-6 ${bookmarkedPrompts.includes(p.id)?'star-filled':''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">${p.title}</h3>
+                            <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                                <p class="text-sm text-gray-600 italic line-clamp-4">"${p.prompt}"</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex gap-2 mb-4">
+                                ${p.tags.map(t => `<span class="text-xs text-gray-400">#${t}</span>`).join('')}
+                            </div>
+                            <button id="copy-btn-${p.id}" onclick="copyPrompt(\`${p.prompt.replace(/`/g, '\\`')}\`, ${p.id})" class="w-full bg-purple-600 text-white py-2 rounded-lg font-medium hover:bg-purple-700 transition-colors active:scale-95">
+                                Copy Prompt
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Initial Load
+        renderPrompts();
+    </script>
+</body>
+</html>
